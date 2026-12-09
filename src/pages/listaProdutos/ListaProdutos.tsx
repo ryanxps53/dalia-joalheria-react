@@ -5,6 +5,7 @@ import { URL_API } from '../../services/api';
 import type { Produto } from '../../types/Produto';
 import banner from '../../assets/img/colar-dourado.svg'
 import './ListaProdutos.css'
+import { Link } from 'react-router-dom';
 
 export default function ListaProdutos() {
     const [produtos, setProdutos] = useState<Produto[]>([]);
@@ -56,10 +57,10 @@ export default function ListaProdutos() {
             {/*--------------produtos------------------- */}
             <div className="sessoes">
                 <nav className="voltar_sessao">
-                    <a href="../home/index.html">Início &gt; </a>
-                    <a href="#" className="link_atual">
+                    <Link to={"/#"}>Início &gt; </Link>
+                    <Link to={"#"} className="link_atual">
                         Dourado Clássico{" "}
-                    </a>
+                    </Link>
                 </nav>
             </div>
             <nav className="abas">
@@ -76,23 +77,21 @@ export default function ListaProdutos() {
             {!carregando && !erro && produtos.length === 0 && (<p>Nenhuma jóia dísponivel no momento.</p>
             )}
             <section className="produtos">
-                
-                    <article className="produto">
-                        {produtos.map((produtos) => (
-                            <Card
-                            key={produtos.id}
-                             imagem = {`$URL_API}$ {produto.imagem}`}
-                                nome= {produtos.nome}
-                                precoPorKg={produtos.precoPorKg}
-                            />
 
-                        ))}
-                    </article>
-                
+                {produtos.map((produto) => (
+                    <Card
+                        key={produto.id}
+                        id={produto.id}
+                        imagem={`${URL_API}${produto.imagem}`}
+                        nome={produto.nome}
+                        precoPorKg={produto.precoPorKg}
+                    />
+                ))}
+
             </section>
-        </main> 
+        </main>
 
 
 
-    )
+    );
 }

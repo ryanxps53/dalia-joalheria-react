@@ -5,5 +5,5 @@ export type Produto = {
     precoPorKg: number;
     ativo: boolean;
     imagem: string;
-    categoriasIds: number
+    categoriasIds: number []
 };

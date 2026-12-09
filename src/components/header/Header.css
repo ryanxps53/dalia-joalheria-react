@@ -8,7 +8,7 @@ header {
 }
 
 .header_container {
-    max-width: 1300px;
+    max-width: 1200px;
     width: 95%;
     display: flex;
     justify-content: space-between;
@@ -54,7 +54,6 @@ header {
 
 .header_txt2 {
     display: flex;
-    gap: 10px;
 }
 
 

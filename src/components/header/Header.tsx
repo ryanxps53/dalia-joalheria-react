@@ -1,7 +1,7 @@
 
 import logo from '../../assets/img/logo_dalia.png'
 import perfil from '../../assets/img/perfil.png'
-import sacola from '../../assets/img/sacola.png'
+
 import './Header.css';
 
 export default function Header() {
@@ -21,7 +21,7 @@ export default function Header() {
                 <nav className="header_txt2">
                     <button>
                         <img src={perfil} alt="usuario" />
-                        <img src= {sacola} alt="sacola"/>
+                        
                     </button>
                 </nav>
             </div>

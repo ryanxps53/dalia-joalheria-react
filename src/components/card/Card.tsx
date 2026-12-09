@@ -1,12 +1,15 @@
 import './Card.css'
+import { Link } from 'react-router-dom'
 
 type CardProps = {
+    id: number;
     imagem: string;
     nome: string;
     precoPorKg: number;
 };
 
 export default function Card({
+    id,
     imagem,
     nome,
     precoPorKg,
@@ -18,10 +21,12 @@ export default function Card({
 
     return (
         <article className="produto">
-            <img src={imagem} alt={nome} />
-            <h3>{nome}</h3>
-            <hr />
-            <p>{preco}</p>
+            <Link to={`/det-produtos/${id}`}>
+                <img src={imagem} alt={nome} />
+                <h3>{nome}</h3>
+                <hr />
+                <p>{preco}</p>
+            </Link>
         </article>
     )
 

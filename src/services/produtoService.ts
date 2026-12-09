@@ -6,6 +6,11 @@ const produtoService = {
         const resposta = await api.get<Produto[]>('/produtos')
         return resposta.data
     },
+
+    async buscar (id: number): Promise<Produto>{
+        const resposta = await api.get <Produto>(`/Produtos/${id}`);
+        return resposta.data
+    }
 };
 
 export default produtoService;

@@ -5,11 +5,12 @@ import brincosazul from '../../assets/img/Produtos/brincosprata.jpg'
 import colarpontodeluz from '../../assets/img/Produtos/colarlongodeprata.jpg'
 import colarflocos from '../../assets/img/Produtos/colarflocodeneve.jpg'
 import aneldecoracao from '../../assets/img/Produtos/aneldecoraçaocravejado.jpg'
+import { Link } from 'react-router-dom'
 
 export default function Home() {
     return (
         <main>
-            <section className="banner">
+            <section className="banner_home">
                 <img src={imgBanner} alt="Joias douradas da Dália em destaque" />
                 <div className="texto_banner">
                     <h1>
@@ -19,22 +20,22 @@ export default function Home() {
                         Joias que realçam sua beleza e tornam cada momento ainda mais especial.
                         Brilhe com elegância e personalidade.
                     </p>
-                    <a href="../coleçao-dourado/index.html" className="botao_colecao">
+                    <Link to={"colecao-dourado"} className="botao_colecao">
                         Dourado Clássico
-                    </a>
+                    </Link>
                 </div>
             </section>
             <section className="novidades">
                 <div className="container_txtnovidades">
                     <h2>
                         {" "}
-                        Black <span>da Dália!</span>
+                        Promoções <span>da Dália!</span>
                     </h2>
                     <hr />
                 </div>
                 {/* ------------------produtos----------------------- */}
                 <div className="container_produtos">
-                    <div className="produtos">
+                    <div className="produtos_home">
                         <a href="#">
                             <img src={colarprata} alt="colar de prata" />
                         </a>
@@ -42,7 +43,7 @@ export default function Home() {
                         <span className="preco_antigo">R$ 189,99</span>
                         <span className="preco_novo">R$ 119,99</span>
                     </div>
-                    <div className="produtos">
+                    <div className="produtos_home">
                         <a href="#">
                             <img
                                 src={brincosazul}
@@ -53,7 +54,7 @@ export default function Home() {
                         <span className="preco_antigo">R$ 99,99</span>
                         <span className="preco_novo">R$ 69,99</span>
                     </div>
-                    <div className="produtos">
+                    <div className="produtos_home">
                         <a href="#">
                             <img src={colarpontodeluz} alt="colar ponto de luz" />
                         </a>
@@ -61,7 +62,7 @@ export default function Home() {
                         <span className="preco_antigo">R$ 119,99</span>
                         <span className="preco_novo">R$ 79,99</span>
                     </div>
-                    <div className="produtos">
+                    <div className="produtos_home">
                         <a href="#">
                             <img
                                 src={colarflocos}
@@ -72,7 +73,7 @@ export default function Home() {
                         <span className="preco_antigo">R$ 149,99</span>
                         <span className="preco_novo">R$ 119,99</span>
                     </div>
-                    <div className="produtos">
+                    <div className="produtos_home">
                         <a href="#">
                             <img
                                 src={aneldecoracao}
