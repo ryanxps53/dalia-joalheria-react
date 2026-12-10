@@ -43,9 +43,21 @@ export default function Header() {
                 <nav className="header_txt2">
                     <button>
                         <img src={perfil} alt="usuario" />
-                        <img src={whatsapp} alt='whatsapp' />
-
                     </button>
+
+
+
+                    <a
+                        href={`https://wa.me/5511951405949?text=${encodeURIComponent(
+                            "Olá! Gostaria de conhecer a loja."
+                        )}`}
+                        target="_blank"
+                    >
+                        <img src={whatsapp} className="icone_whatsapp" alt="whatsapp" />
+                    </a>
+
+
+
                 </nav>
             </div>
         </header>

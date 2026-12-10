@@ -3,10 +3,7 @@ footer {
     display: flex;
     justify-content: center;
     font-family: var(--fontehanken);
-    background-color: var(--creme);
-
 }
-
 
 .footer_container {
     display: flex;
@@ -16,66 +13,41 @@ footer {
     width: 95%;
 }
 
-
+.footer_nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
 
 .footer_nav a {
     font-size: 20px;
     text-decoration: none;
     color: black;
-    padding: 0 20px 0 0;
 }
 
-
-
-
-
 @media screen and (max-width: 1120px) {
-
-
     .footer_container {
         width: 60%;
     }
-
 }
 
-
 @media (max-width: 822px) {
-
-    .logo {
-        width: 140px;
-    }
-
-    .box_busca {
-        width: 100%;
-        order: 3;
-        text-align: center;
-    }
-
-
     .footer_container img {
         width: 140px;
-    }
-
-
-    /* -----------------produtos------------ */
-    .usuario {
-        max-width: 600px;
-        width: 100%;
-
+        height: auto;
     }
 }
 
 @media screen and (max-width: 600px) {
-
-
-
     .footer_container {
         width: 80%;
+    }
+
+    .footer_nav {
+        gap: 12px;
     }
 
     .footer_nav a {
         font-size: 14px;
     }
-    
 }
-
