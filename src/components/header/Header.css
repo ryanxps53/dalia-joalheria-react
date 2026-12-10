@@ -15,6 +15,30 @@ header {
     align-items: center;
 }
 
+.busca_header {
+display: flex;
+min-width: 220px;
+max-width: 320px;
+flex: 1;
+border: 1px solid #d7c5c5;
+background: #fff;
+}
+.busca_header input {
+min-width: 0;
+flex: 1;
+padding: 9px 10px;
+border: 0;
+background: transparent;
+font: inherit;
+}
+.busca_header button {
+padding: 9px 12px;
+border: 0;
+background: #202020;
+color: #fff;
+cursor: pointer;
+}
+
 
 .logo {
     width: auto;
@@ -57,11 +81,11 @@ header {
 }
 
 
-
 .header_txt2 img {
     width: 60px;
     height: auto;
 }
+
 
 .header_txt2 button {
     background: none;

@@ -6,6 +6,7 @@ type CardProps = {
     imagem: string;
     nome: string;
     precoPorKg: number;
+    caminho?: string;
 };
 
 export default function Card({
@@ -13,6 +14,7 @@ export default function Card({
     imagem,
     nome,
     precoPorKg,
+    caminho = '/det-produtos',
 }: CardProps) {
     const preco = precoPorKg.toLocaleString('pt-BR', {
         style: 'currency',
@@ -21,7 +23,7 @@ export default function Card({
 
     return (
         <article className="produto">
-            <Link to={`/det-produtos/${id}`}>
+           <Link to={`${caminho}/${id}`}>
                 <img src={imagem} alt={nome} />
                 <h3>{nome}</h3>
                 <hr />

@@ -8,7 +8,17 @@ const produtoService = {
     },
 
     async buscar (id: number): Promise<Produto>{
-        const resposta = await api.get <Produto>(`/Produtos/${id}`);
+        const resposta = await api.get<Produto>(`/Produtos/${id}`);
+        return resposta.data
+    },
+
+    async listarHome(): Promise<Produto[]>{
+        const resposta = await api.get<Produto[]>('/produtosHome')
+        return resposta.data
+    },
+
+    async buscarHome (id: number): Promise<Produto>{
+        const resposta = await api.get<Produto>(`/produtosHome/${id}`);
         return resposta.data
     }
 };

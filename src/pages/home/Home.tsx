@@ -1,13 +1,22 @@
 import imgBanner from '../../assets/img/banner.svg'
 import './Home.css'
-import colarprata from '../../assets/img/Produtos/colarprata.jpg'
-import brincosazul from '../../assets/img/Produtos/brincosprata.jpg'
-import colarpontodeluz from '../../assets/img/Produtos/colarlongodeprata.jpg'
-import colarflocos from '../../assets/img/Produtos/colarflocodeneve.jpg'
-import aneldecoracao from '../../assets/img/Produtos/aneldecoraçaocravejado.jpg'
 import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import Card from '../../components/card/Card'
+import { URL_API } from '../../services/api'
+import type { Produto } from '../../types/Produto'
 
 export default function Home() {
+    const [produtosHome, setProdutosHome] = useState<Produto[]>([]);
+
+    useEffect(() => {
+        fetch(`${URL_API}/produtosHome`)
+            .then((resposta) => resposta.json())
+            .then((dados) => setProdutosHome(dados));
+    }, []);
+
+
+
     return (
         <main>
             <section className="banner_home">
@@ -29,64 +38,34 @@ export default function Home() {
                 <div className="container_txtnovidades">
                     <h2>
                         {" "}
-                        Promoções <span>da Dália!</span>
+                        Promoções da Dália!
                     </h2>
                     <hr />
                 </div>
                 {/* ------------------produtos----------------------- */}
-                <div className="container_produtos">
-                    <div className="produtos_home">
-                        <a href="#">
-                            <img src={colarprata} alt="colar de prata" />
-                        </a>
-                        <h3>Colar pérola lunar</h3>
-                        <span className="preco_antigo">R$ 189,99</span>
-                        <span className="preco_novo">R$ 119,99</span>
-                    </div>
-                    <div className="produtos_home">
-                        <a href="#">
-                            <img
-                                src={brincosazul}
-                                alt="brincos de perola azul"
-                            />
-                        </a>
-                        <h3>Brincos pérola azul</h3>
-                        <span className="preco_antigo">R$ 99,99</span>
-                        <span className="preco_novo">R$ 69,99</span>
-                    </div>
-                    <div className="produtos_home">
-                        <a href="#">
-                            <img src={colarpontodeluz} alt="colar ponto de luz" />
-                        </a>
-                        <h3>Colar ponto de luz</h3>
-                        <span className="preco_antigo">R$ 119,99</span>
-                        <span className="preco_novo">R$ 79,99</span>
-                    </div>
-                    <div className="produtos_home">
-                        <a href="#">
-                            <img
-                                src={colarflocos}
-                                alt="colar flocos de neve"
-                            />
-                        </a>
-                        <h3>Colar flocos de neve</h3>
-                        <span className="preco_antigo">R$ 149,99</span>
-                        <span className="preco_novo">R$ 119,99</span>
-                    </div>
-                    <div className="produtos_home">
-                        <a href="#">
-                            <img
-                                src={aneldecoracao}
-                                alt="anel coração cravejado"
-                            />
-                        </a>
-                        <h3>Anel coração cravejado</h3>
-                        <span className="preco_antigo">R$ 119,99</span>
-                        <span className="preco_novo">R$ 89,99</span>
-                    </div>
-                </div>
+
+
+                <section className="produtos_home">
+                    {produtosHome.map((produto) => (
+                        <Card
+                            key={produto.id}
+                            id={produto.id}
+                            imagem={`${URL_API}${produto.imagem}`}
+                            nome={produto.nome}
+                            caminho="/det-produtos-home"
+                            precoPorKg={produto.precoPorKg}
+                        />
+                    ))}
+                </section>
+
+
+
+
+
             </section>
-        </main>
+
+
+        </main >
 
     )
 }

@@ -5,9 +5,12 @@ import { URL_API } from '../../services/api';
 import type { Produto } from '../../types/Produto'
 import './Detproduto.css'
 
+type DetprodutoProps = {
+    origem?: string;
+};
 
 
-export default function Detproduto() {
+export default function Detproduto({ origem }: DetprodutoProps) {
     const { id } = useParams()
     const produtoId = Number(id)
     const [produto, setProduto] = useState<Produto | null>(null);
@@ -17,7 +20,11 @@ export default function Detproduto() {
         if (!Number.isInteger(produtoId) || produtoId < 1) return;
         let ativo = true;
 
-        produtoService.buscar(produtoId)
+        const busca = origem === 'home'
+            ? produtoService.buscarHome(produtoId)
+            : produtoService.buscar(produtoId);
+
+        busca
             .then((item) => {
                 if (ativo) setProduto(item);
             })
@@ -28,9 +35,8 @@ export default function Detproduto() {
         return () => {
             ativo = false;
         };
-    },
+    }, [produtoId, origem]);
 
-        [produtoId]);
 
     if (!Number.isInteger(produtoId) || produtoId < 1) {
         return (
@@ -47,39 +53,48 @@ export default function Detproduto() {
         );
     }
 
-   return (
-    <main>
-        <section className="secao_produto">
-            <div className="container_produto header_container">
-                <div className="produto_imagem">
-                    <img src={`${URL_API}${produto.imagem}`} alt={produto.nome} />
+    return (
+        <main>
+            <section className="secao_produto">
+                <div className="container_produto header_container">
+                    <div className="produto_imagem">
+                        <img src={`${URL_API}${produto.imagem}`} alt={produto.nome} />
+                    </div>
+
+                    <div className="txt_produtos">
+                        <h1>{produto.nome}</h1>
+                        <p>{produto.descricaoLonga}</p>
+
+                        <div className="encomendas">
+                            <button
+                                onClick={() => {
+                                    const numero = '5511951405949';
+                                    const mensagem = `Olá! Quero encomendar: ${produto.nome}`;
+                                    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, '_blank');
+                                }}
+                            >
+                                Encomende agora
+                            </button>
+                            <span>
+                                {produto.precoPorKg.toLocaleString('pt-BR', {
+                                    style: 'currency',
+                                    currency: 'BRL',
+                                })}
+                            </span>
+                        </div>
+                    </div>-
                 </div>
 
-                <div className="txt_produtos">
-                    <span className="categorias">{produto.categoriasIds}</span>
-                    <h1>{produto.nome}</h1>
-                    <p>{produto.descricaoLonga}</p>
-
-                    <div className="encomendas">
-                        <button>Encomende agora</button>
-                        <span>
-                            {produto.precoPorKg.toLocaleString('pt-BR', {
-                                style: 'currency',
-                                currency: 'BRL',
-                            })}
-                        </span>
-                    </div>
-                </div>-
-            </div>
-
-            <div className="sessoes">
-                <nav className="voltar_sessao">
-                    <Link to="/">Início &gt;</Link>
-                    <Link to="/colecao-dourado">Dourado Clássico &gt;</Link>
-                    <a className="link_atual">{produto.nome}</a>
-                </nav>
-            </div>
-        </section>
-    </main>
-)
+                <div className="sessoes">
+                    <nav className="voltar_sessao">
+                        <Link to="/">Início &gt;</Link>
+                        {origem !== 'home' && (
+                            <Link to="/colecao-dourado">Dourado Clássico &gt;</Link>
+                        )}
+                        <a className="link_atual">{produto.nome}</a>
+                    </nav>
+                </div>
+            </section>
+        </main>
+    )
 }

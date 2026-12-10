@@ -31,35 +31,6 @@ footer {
 
 @media screen and (max-width: 1120px) {
 
-    .header_container {
-        width: 70%;
-    }
-
-    .logo {
-        max-width: 250px;
-        width: 75%;
-    }
-
-    .header_container input {
-        width: 180px;
-    }
-
-    .header_txt2 {
-        display: flex;
-    }
-
-    .header_txt2 img {
-        width: 50px;
-    }
-
-    .container_produto {
-        width: 95%;
-    }
-
-
-    .produto_imagem {
-        margin-right: 5%;
-    }
 
     .footer_container {
         width: 60%;
@@ -80,33 +51,6 @@ footer {
         text-align: center;
     }
 
-    .header_container input {
-        max-width: 440px;
-        width: 100%;
-    }
-
-    header {
-        height: auto;
-        padding: 16px 0;
-    }
-
-    .header_container {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-
-    .produto_imagem {
-        margin: 0 auto;
-        max-width: 400px;
-        width: 100%;
-    }
-
-    .container_produto {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-    }
 
     .footer_container img {
         width: 140px;
@@ -123,27 +67,7 @@ footer {
 
 @media screen and (max-width: 600px) {
 
-    .avaliacao {
-        max-width: 520px;
-        width: 100%;
-    }
 
-
-    .sessoes a{
-        font-size: 14px;
-    }
-
-    .nome_usuario span {
-        font-size: 14px;
-    }
-
-    .container_avaliacoes h2 {
-        font-size: 42px;
-    }
-
-    .container_avaliacoes hr {
-        width: 240px;
-    }
 
     .footer_container {
         width: 80%;
@@ -152,67 +76,6 @@ footer {
     .footer_nav a {
         font-size: 14px;
     }
-    
-    
-    /* -------------------avaliar----------------- */
-
-
-        .txt_produtos p{
-            font-size: 16px;
-        }
-
-        .encomendas button{
-            padding: 10px 14px;
-            font-size: 14px
-        }
-
-        .encomendas span{
-            font-size: 16px
-        }
-
-
-        .avaliacoes .container_avaliar h3 {
-            font-size: 24px;
-        }
-    
-        .avaliacoes .container_avaliar p {
-            font-size: 16px;
-        }
-    
-        .avaliacoes .avaliar_estrelas svg {
-            width: 20px;
-            display: flex;
-        }
-
-    .usuario {
-        height: 150px;
-        max-width: 350px;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .usuario span {
-        font-size: 12px;
-        width: 200px;
-    }
-
-    .nome_usuario {
-        display: flex;
-        width: 300px;
-
-    }
-
-    .nome_usuario h3 {
-        font-size: 14px
-    }
-
-    .nome_usuario span {
-        max-width: 200px;
-        width: 100%;
-    }
-
     
 }
 

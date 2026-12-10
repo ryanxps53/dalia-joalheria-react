@@ -1,0 +1,39 @@
+.cabecalho_busca {
+  text-align: center;
+  margin: 16px auto 40px;
+  padding: 0 20px;
+}
+
+.cabecalho_busca h1 {
+  font-size: 28px;
+  font-weight: 400;
+  color: #2c2520;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.cabecalho_busca h1 span {
+  font-weight: 600;
+  font-style: italic;
+}
+
+.contador_busca {
+  font-size: 14px;
+  color: #7a7067;
+}
+
+.mensagem_busca {
+  text-align: center;
+  margin: 40px 0;
+  color: #5c534b;
+}
+
+.link_inicio_busca {
+  font-size: 20px !important;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.link_inicio_busca:hover {
+  opacity: 0.7;
+}
