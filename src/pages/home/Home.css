@@ -202,19 +202,19 @@
 
     /* ---------------------section novidades-------------------- */
 
-    .container_produtos {
+    .produtos_home {
         display: grid;
         grid-template-columns: repeat(3, 5fr);
         gap: 20px;
     }
 
 
-    .produtos {
+    .produtos_home {
         width: auto;
     }
 
 
-    .produtos img {
+    .produtos_home img {
         width: 240px;
     }
 
@@ -255,16 +255,16 @@
 
 
 
-    .produtos img {
+    .produtos_home img {
         width: 150px;
         display: block;
     }
 
-    .produtos h3 {
+    .produtos_home h3 {
         font-size: 20px;
     }
 
-    .produtos span {
+    .produtos_home span {
         font-size: 16px;
     }
 
